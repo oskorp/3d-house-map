@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>2BHK flat 3D interior</title>
+<title>Vastukala · Layout model</title>
 <meta name="description" content="Interactive layout model of a 478 sq ft 2BHK flat.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="Vastukala · Layout model">
+<meta property="og:description" content="Interactive layout model of a 478 sq ft 2BHK flat.">
+<meta property="og:image" content="https://oskorp.github.io/3d-house-map/renders/lux/living.jpg">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1b1916">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Tiro+Devanagari+Marathi&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#eef0ec,#161917);--card:light-dark(#ffffff,#222624);--ink:light-dark(#1d2320,#ecefea);--mute:light-dark(#5b645e,#a3ada6);--line:light-dark(#dde1db,#343a36);--acc:#a8743f}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -14,7 +21,16 @@
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Manrope,system-ui,sans-serif;overflow:hidden}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
+
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink)}
+.brand img{width:40px;height:40px;border-radius:10px;flex:none}
+.brand b{display:block;font:600 24px/1 Fraunces,Georgia,serif;letter-spacing:.01em}
+.brand i{display:block;font:500 13px/1.3 'Tiro Devanagari Marathi',serif;font-style:normal;color:var(--acc);margin-top:3px}
+.brandbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 0 4px}
+.credit{font:500 13px Manrope,sans-serif;color:var(--mute)}
+.credit a{color:var(--acc)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.brand b{font-size:20px}.brand img{width:34px;height:34px}</style>
 </head>
 <body>
 <style>
@@ -48,7 +64,8 @@ button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 </style>
 <div id="app">
 <header>
-<h1>Layout model<small>478 sq ft carpet · simplified, to the builder’s room sizes · see the renders for each style</small></h1>
+<a class="brand" href="index.html" aria-label="Vastukala home"><img src="assets/mark.svg" alt=""><span><b>Vastukala</b><i>वास्तुकला · layout model</i></span></a>
+<h1 class="vh">Layout model<small>478 sq ft carpet · simplified, to the builder’s room sizes · see the renders for each style</small></h1>
 <a id="back" href="index.html">← Photo renders</a><a id="back" href="tour.html" style="margin-inline-start:12px">360° views</a><nav id="nav"></nav>
 </header>
 <div id="view">
