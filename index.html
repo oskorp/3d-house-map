@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2BHK flat 3D interior</title>
+<meta name="claude:search" content="Photo-realistic interior renders of a 478 sq ft 2BHK apartment, furnished in a minimal light-oak and white style. Swipe through the living room, both bedrooms, the kitchen and a cut-away overview, each with its furniture list, then open an interactive 3D model to rotate the layout. Like an interior designer's visualisation or Blender render set.">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#1b1916;--ink:#f3efe8;--mute:#b4ab9f;--line:#3a352f;--acc:#d6b48a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+header{max-width:1240px;margin:0 auto;padding:22px 16px 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.btn{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);background:none;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn:hover{background:var(--acc);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+</style>
+<header>
+<div><h1>Your 2BHK, furnished</h1><p>Rendered views of each room in a minimal light-oak, white and sage style, built to the room sizes on your builder's plan.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tour.html" style="background:var(--acc);color:var(--bg)">Look around in 360°</a><a class="btn" href="model.html">Open 3D model</a></div>
+</header>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
+#rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;scrollbar-width:none}
+#rail::-webkit-scrollbar{display:none}
+figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
+figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#2a2622}
+figcaption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 28px;padding:16px 2px 0}
+figcaption h2{margin:0;font-size:24px;line-height:1.15}
+figcaption .sz{color:var(--acc);font-weight:700;font-size:14px;margin-top:4px}
+figcaption ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+figcaption li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.ctl{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
+.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#26231f;color:var(--ink);font-size:20px;cursor:pointer}
+#dots{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:8px}
+#dots button{width:auto;height:44px;border-radius:999px;padding:0 14px;font:600 14px Manrope,sans-serif;color:var(--mute)}
+#dots button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.note{color:var(--mute);font-size:14px;margin-top:26px;max-width:75ch;border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:700px){figcaption{grid-template-columns:1fr}}
+</style>
+<main>
+<div id="rail" tabindex="0" aria-label="Room renders"></div>
+<div class="ctl"><button id="prev" type="button" aria-label="Previous room">‹</button><button id="next" type="button" aria-label="Next room">›</button><div id="dots"></div></div>
+<p class="note">Room sizes come from your builder's plan, and the furniture follows the layout drawn on it. Measure on site before you order made-to-measure wardrobes or a modular kitchen, because finished sizes can differ by a few inches. Renders are made in Blender from the same model as the 3D view.</p>
+</main>
+
+<script>
+{
+const rooms=[
+ {f:'living',n:'Living room',s:"10'0\" × 14'9\" · view from the dining corner",i:['L-shaped sofa','Coffee table','Floating TV unit + oak wall panel','55" TV','Sheer curtains on the French window','Pendant over dining']},
+ {f:'living2',n:'Living + dining',s:'View from the window towards the main door and kitchen',i:['4-seater oak dining table','Shoe cabinet by the main door','Wall art above the sofa','Kitchen opening beside the dining']},
+ {f:'bed2',n:'Bedroom',s:"9'0\" × 10'8\" · attached toilet",i:['Queen bed with oak headboard','2 side tables + lamps','Sliding wardrobe on the toilet wall']},
+ {f:'master',n:'Master bedroom',s:"9'0\" × 10'8\"",i:['Queen bed with oak headboard','2 side tables + lamps','Sliding wardrobe on the passage wall','Dresser with mirror']},
+ {f:'kitchen',n:'Kitchen',s:"8'0\" × 6'7\" · L-shaped",i:['Black granite counter','2-burner hob + chimney','Sink on the short side','Fridge by the entrance','Oak overhead cabinets','Washing machine in the passage']},
+ {f:'overview',n:'Whole flat',s:'Cut-away view from above · 478 sq ft carpet',i:['Living + dining','Bedroom with attached toilet','Master bedroom','L-shaped kitchen','Common toilet off the passage']}
+];
+const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rail=document.getElementById('rail'),dots=document.getElementById('dots');
+rail.innerHTML=rooms.map((r,k)=>`<figure id="${r.f}"><img src="renders/${r.f}.jpg" alt="${esc(r.n)} render" ${k?'loading="lazy"':''}><figcaption><div><h2>${esc(r.n)}</h2><div class="sz">${esc(r.s)}</div></div><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></figcaption></figure>`).join('');
+dots.innerHTML=rooms.map((r,k)=>`<button type="button" data-k="${k}">${esc(r.n)}</button>`).join('');
+let cur=0;
+const go=k=>{cur=(k+rooms.length)%rooms.length;rail.children[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
+const mark=()=>{[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)});
+document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+document.getElementById('next').addEventListener('click',()=>go(cur+1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+rail.addEventListener('scroll',()=>{const k=Math.round(rail.scrollLeft/rail.clientWidth);if(k!==cur){cur=k;mark()}},{passive:true});
+mark();
+}
+</script>
+</body>
+</html>
