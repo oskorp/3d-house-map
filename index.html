@@ -4,77 +4,167 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2BHK flat 3D interior</title>
-<meta name="claude:search" content="Photo-realistic interior renders of a 478 sq ft 2BHK apartment, furnished in a minimal light-oak and white style. Swipe through the living room, both bedrooms, the kitchen and a cut-away overview, each with its furniture list, then open an interactive 3D model to rotate the layout. Like an interior designer's visualisation or Blender render set.">
+<meta name="description" content="Photo-realistic Blender renders of a 478 sq ft 2BHK flat in three interior styles: Indo-traditional, minimal and modern luxury.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#1b1916;--ink:#f3efe8;--mute:#b4ab9f;--line:#3a352f;--acc:#d6b48a}
+:root{color-scheme:dark;--bg:#1b1916;--card:#24211d;--ink:#f3efe8;--mute:#b4ab9f;--line:#3a352f;--acc:#d6b48a}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.wrap{max-width:1280px;margin:0 auto;padding:0 16px}
+header{padding:22px 0 10px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0;font-weight:800}
+header p{margin:6px 0 0;color:var(--mute);max-width:62ch}
+.btn{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);background:none;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
+.btn:hover{background:var(--acc);color:var(--bg)}
+.btn.solid{background:var(--acc);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+
+#styles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 18px}
+#styles button{all:unset;cursor:pointer;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--card);display:grid;gap:6px}
+#styles button[aria-pressed=true]{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+#styles button:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+#styles b{font-size:18px}
+#styles span{color:var(--mute);font-size:14px;line-height:1.4}
+.sw{display:flex;gap:6px}.sw i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(255,255,255,.15)}
+@media(max-width:760px){#styles{grid-template-columns:1fr}}
+
+#stage{position:relative}
+#stage img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#2a2622;transition:opacity .25s}
+#stage img.fade{opacity:.35}
+.nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;border:none;background:rgba(20,18,16,.6);color:#fff;font-size:24px;cursor:pointer}
+#prev{left:10px}#next{right:10px}
+#rooms{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 0}
+#rooms button{font:600 14px Manrope,sans-serif;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#26231f;color:var(--mute);cursor:pointer}
+#rooms button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.cap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:8px 28px;padding:18px 2px 0}
+.cap h2{margin:0;font-size:26px;line-height:1.15}
+.cap .sz{color:var(--acc);font-weight:700;font-size:14px;margin-top:4px}
+.cap ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px;align-content:start}
+.cap li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+@media(max-width:700px){.cap{grid-template-columns:1fr}}
+
+h3{font-size:18px;margin:34px 0 10px}
+#compare{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#compare button{all:unset;cursor:pointer;display:grid;gap:6px}
+#compare img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:2px solid transparent}
+#compare button[aria-pressed=true] img{border-color:var(--acc)}
+#compare span{font-size:14px;color:var(--mute);font-weight:600}
+#compare button:focus-visible{outline:3px solid var(--acc);outline-offset:3px;border-radius:10px}
+.note{color:var(--mute);font-size:14px;margin:34px 0 40px;max-width:80ch;border-top:1px solid var(--line);padding-top:14px}
 </style>
 </head>
 <body>
-<style>
-header{max-width:1240px;margin:0 auto;padding:22px 16px 14px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
-h1{font-size:clamp(28px,4.5vw,44px);line-height:1.05;margin:0;font-weight:800}
-header p{margin:6px 0 0;color:var(--mute);max-width:60ch}
-.btn{font:700 15px Manrope,sans-serif;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--acc);color:var(--acc);background:none;text-decoration:none;display:inline-flex;align-items:center;cursor:pointer}
-.btn:hover{background:var(--acc);color:var(--bg)}
-:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
-</style>
+<div class="wrap">
 <header>
-<div><h1>Your 2BHK, furnished</h1><p>Rendered views of each room in a minimal light-oak, white and sage style, built to the room sizes on your builder's plan.</p></div>
-<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="tour.html" style="background:var(--acc);color:var(--bg)">Look around in 360°</a><a class="btn" href="model.html">Open 3D model</a></div>
+<div><h1>Your 2BHK, three ways</h1><p>Path-traced Blender renders of the same 478 sq ft flat, built to the room sizes on your builder's plan. Pick a style, then walk through every room, the kitchen, bathroom and the main door.</p></div>
+<div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn solid" id="tourLink" href="tour.html">Look around in 360°</a><a class="btn" href="model.html">Layout model</a></div>
 </header>
 
-<style>
-main{max-width:1240px;margin:0 auto;padding:0 16px 40px}
-#rail{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;gap:16px;scrollbar-width:none}
-#rail::-webkit-scrollbar{display:none}
-figure{flex:0 0 100%;scroll-snap-align:start;margin:0}
-figure img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px;display:block;background:#2a2622}
-figcaption{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 28px;padding:16px 2px 0}
-figcaption h2{margin:0;font-size:24px;line-height:1.15}
-figcaption .sz{color:var(--acc);font-weight:700;font-size:14px;margin-top:4px}
-figcaption ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
-figcaption li{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
-.ctl{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}
-.ctl button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#26231f;color:var(--ink);font-size:20px;cursor:pointer}
-#dots{display:flex;gap:8px;flex-wrap:wrap;margin-inline-start:8px}
-#dots button{width:auto;height:44px;border-radius:999px;padding:0 14px;font:600 14px Manrope,sans-serif;color:var(--mute)}
-#dots button[aria-current=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.note{color:var(--mute);font-size:14px;margin-top:26px;max-width:75ch;border-top:1px solid var(--line);padding-top:14px}
-@media(max-width:700px){figcaption{grid-template-columns:1fr}}
-</style>
-<main>
-<div id="rail" tabindex="0" aria-label="Room renders"></div>
-<div class="ctl"><button id="prev" type="button" aria-label="Previous room">‹</button><button id="next" type="button" aria-label="Next room">›</button><div id="dots"></div></div>
-<p class="note">Room sizes come from your builder's plan, and the furniture follows the layout drawn on it. Measure on site before you order made-to-measure wardrobes or a modular kitchen, because finished sizes can differ by a few inches. Renders are made in Blender from the same model as the 3D view.</p>
-</main>
+<div id="styles" role="group" aria-label="Interior style"></div>
+
+<div id="stage">
+<img id="shot" alt="">
+<button class="nav" id="prev" type="button" aria-label="Previous view">‹</button>
+<button class="nav" id="next" type="button" aria-label="Next view">›</button>
+</div>
+<div id="rooms" role="group" aria-label="Room"></div>
+<div class="cap"><div><h2 id="rn"></h2><div class="sz" id="rs"></div></div><ul id="items"></ul></div>
+
+<h3 id="cmpH">Same view in each style</h3>
+<div id="compare"></div>
+
+<p class="note">Room sizes and door, window and toilet positions come from your builder's plan; furniture is sized to fit them. Everything is modelled and rendered in Blender (Cycles), so light, reflections and shadows are physically simulated. Measure on site before ordering made-to-measure wardrobes or a modular kitchen, because finished sizes can differ by a few inches.</p>
+</div>
 
 <script>
 {
-const rooms=[
- {f:'living',n:'Living room',s:"10'0\" × 14'9\" · view from the dining corner",i:['L-shaped sofa','Coffee table','Floating TV unit + oak wall panel','55" TV','Sheer curtains on the French window','Pendant over dining']},
- {f:'living2',n:'Living + dining',s:'View from the window towards the main door and kitchen',i:['4-seater oak dining table','Shoe cabinet by the main door','Wall art above the sofa','Kitchen opening beside the dining']},
- {f:'bed2',n:'Bedroom',s:"9'0\" × 10'8\" · attached toilet",i:['Queen bed with oak headboard','2 side tables + lamps','Sliding wardrobe on the toilet wall']},
- {f:'master',n:'Master bedroom',s:"9'0\" × 10'8\"",i:['Queen bed with oak headboard','2 side tables + lamps','Sliding wardrobe on the passage wall','Dresser with mirror']},
- {f:'kitchen',n:'Kitchen',s:"8'0\" × 6'7\" · L-shaped",i:['Black granite counter','2-burner hob + chimney','Sink on the short side','Fridge by the entrance','Oak overhead cabinets','Washing machine in the passage']},
- {f:'overview',n:'Whole flat',s:'Cut-away view from above · 478 sq ft carpet',i:['Living + dining','Bedroom with attached toilet','Master bedroom','L-shaped kitchen','Common toilet off the passage']}
+const STYLES=[
+ {k:'trad',n:'Indo-traditional',d:'Teak and sheesham, brass, a jhula swing, pooja unit, jaali screens and warm haldi and maroon textiles.',c:['#6E4220','#C9952B','#7A1E22','#EFE4CF']},
+ {k:'minimal',n:'Minimal',d:'Light oak, linen and sage, wooden floors, hidden cove lighting and nothing that isn’t needed.',c:['#C9A27A','#ECE5D8','#9EA88E','#2B2B2B']},
+ {k:'lux',n:'Modern luxury',d:'Statuario marble, smoked walnut, emerald velvet, brushed gold and layered cove lighting.',c:['#F2F0EC','#3F2A1C','#1F4A44','#C9A45C']}
 ];
+const ROOMS=[
+ {k:'living',n:'Living room',s:"10'0\" × 14'9\" · from the dining corner"},
+ {k:'living3',n:'Living room',s:'From the main door, towards the French window'},
+ {k:'living2',n:'Living + dining',s:'From the window, towards the dining and kitchen'},
+ {k:'bed2',n:'Bedroom',s:"9'0\" × 10'8\" · attached toilet"},
+ {k:'master',n:'Master bedroom',s:"9'0\" × 10'8\""},
+ {k:'kitchen',n:'Kitchen',s:"8'0\" × 6'7\" · L-shaped"},
+ {k:'bath',n:'Common bathroom',s:"5'9\" × 3'9\""},
+ {k:'entrance',n:'Main door',s:'From the lobby · video doorbell + CCTV'},
+ {k:'overview',n:'Whole flat',s:'Cut-away from above · 478 sq ft carpet'}
+];
+const ITEMS={
+ trad:{
+  living:['Teak 3-seater with cane back + bolsters','Wooden jhula on brass chains','Carved teak TV wall with backlit jaali','Brass urli + diyas','Kilim rug','Wooden ceiling rafters + brass fan','Split AC','Brass samai lamp'],
+  living3:['Jhula by the French window','Haldi silk drapes + sheers','Sheesham coffee table','Madhubani-style art','Areca palm in terracotta'],
+  living2:['Sheesham dining for 4, cane chairs','Brass dome pendant','Pooja unit with brass bells beside the main door','Shoe cabinet by the door'],
+  bed2:['Carved teak bed with arched cane headboard','Maroon bedspread + haldi throw','Teak side tables, brass lamps','Teak wardrobe, brass knobs','Cane armchair','Split AC above the bed'],
+  master:['Teak four-post bed','Teak dresser with arched mirror','Teak wardrobe to the ceiling','Split AC','Mustard drapes'],
+  kitchen:['Teak-finish shutters, brass knobs','Black granite counter','3-burner gas hob + chimney','Steel sink + tap','Double-door fridge with loft','Microwave, mixer, RO purifier','Copper kadhai + pressure cooker'],
+  bath:['Wall-hung WC + concealed cistern','Health faucet','Vanity with basin + mirror','Glass shower partition, rain shower','Geyser + towel rail'],
+  entrance:['Carved teak door with brass studs','Mango-leaf + marigold toran','Brass bells and lanterns','Rangoli with diyas','Video doorbell (camera + bell)','Ceiling CCTV dome','Digital lock + door viewer'],
+  overview:['Living + dining','Bedroom with attached toilet','Master bedroom','L-shaped kitchen','Common toilet + passage with washing machine']},
+ minimal:{
+  living:['Oatmeal L-sofa','Oak slatted TV wall + floating unit','55" TV + soundbar','Oak coffee table','Jute rug','Floating cove ceiling','Split AC','Fiddle-leaf fig'],
+  living3:['Linen drapes + sheers','Arc floor lamp','Abstract art in oak frame','Oak plank flooring'],
+  living2:['Oak dining for 4','Paper lantern pendant','Oak-slat shoe cabinet','Kitchen opening beside the dining'],
+  bed2:['Low oak bed + upholstered headboard','Oak side tables, paper lamps','Handleless oak wardrobe','Lounge chair + snake plant','Split AC'],
+  master:['Low oak bed','White dresser + round mirror','Handleless oak wardrobe','Split AC'],
+  kitchen:['Matte sage shutters, black bar handles','White quartz counter','Subway-tile backsplash','3-burner hob + steel chimney','Under-cabinet LED','Fridge, microwave, mixer, RO purifier'],
+  bath:['Wall-hung WC + health faucet','Oak vanity + round mirror','Glass shower partition','Geyser + towel rail'],
+  entrance:['Flush oak door, long black pull','Oak-slat wall + house number','Video doorbell (camera + bell)','Ceiling CCTV dome','Digital lock','Oak bench + planter'],
+  overview:['Living + dining','Bedroom with attached toilet','Master bedroom','L-shaped kitchen','Common toilet + passage with washing machine']},
+ lux:{
+  living:['Emerald velvet L-sofa on a gold plinth','Book-matched marble TV wall + fluted walnut','Marble + gold nesting tables','Cove ceiling + linear light','Split AC','Olive-style palm'],
+  living3:['Champagne satin drapes','Gold floor lamp','Statement art in gold frame','Statuario marble floor'],
+  living2:['Marble-top dining, velvet chairs','Gold ring chandelier','Walnut shoe cabinet + mirror'],
+  bed2:['Full-wall channel-tufted headboard','Floating walnut side tables with glow','Bronze-glass wardrobe, gold handles','Velvet lounge chair','Split AC'],
+  master:['Channel-tufted headboard wall','Walnut + marble dresser, backlit mirror','Bronze-glass wardrobe','Split AC'],
+  kitchen:['High-gloss charcoal shutters, gold profiles','Calacatta quartz counter + backsplash','Black glass chimney','3-burner hob','Black fridge, microwave, RO purifier'],
+  bath:['Wall-hung WC + gold flush plate','Walnut vanity + backlit mirror','Marble-look wall tiles','Glass shower, gold rain shower','Geyser'],
+  entrance:['Walnut door with brass inlays','Marble portal with gold reveals','Backlit nameplate','Video doorbell (camera + bell)','Ceiling CCTV dome','Console + round gold mirror'],
+  overview:['Living + dining','Bedroom with attached toilet','Master bedroom','L-shaped kitchen','Common toilet + passage with washing machine']}
+};
 const esc=t=>t.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const rail=document.getElementById('rail'),dots=document.getElementById('dots');
-rail.innerHTML=rooms.map((r,k)=>`<figure id="${r.f}"><img src="renders/${r.f}.jpg" alt="${esc(r.n)} render" ${k?'loading="lazy"':''}><figcaption><div><h2>${esc(r.n)}</h2><div class="sz">${esc(r.s)}</div></div><ul>${r.i.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></figcaption></figure>`).join('');
-dots.innerHTML=rooms.map((r,k)=>`<button type="button" data-k="${k}">${esc(r.n)}</button>`).join('');
-let cur=0;
-const go=k=>{cur=(k+rooms.length)%rooms.length;rail.children[cur].scrollIntoView({behavior:'smooth',block:'nearest',inline:'start'})};
-const mark=()=>{[...dots.children].forEach((b,k)=>b.setAttribute('aria-current',k===cur))};
-dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.k)});
-document.getElementById('prev').addEventListener('click',()=>go(cur-1));
-document.getElementById('next').addEventListener('click',()=>go(cur+1));
-document.addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
-rail.addEventListener('scroll',()=>{const k=Math.round(rail.scrollLeft/rail.clientWidth);if(k!==cur){cur=k;mark()}},{passive:true});
-mark();
+const $=id=>document.getElementById(id);
+let st='minimal',ri=0;
+const h=(location.hash||'').slice(1).split('/');
+if(STYLES.some(s=>s.k===h[0]))st=h[0];
+if(h[1]&&ROOMS.some(r=>r.k===h[1]))ri=ROOMS.findIndex(r=>r.k===h[1]);
+
+$('styles').innerHTML=STYLES.map(s=>`<button type="button" data-k="${s.k}" aria-pressed="false"><b>${esc(s.n)}</b><span>${esc(s.d)}</span><div class="sw">${s.c.map(c=>`<i style="background:${c}"></i>`).join('')}</div></button>`).join('');
+$('rooms').innerHTML=ROOMS.map((r,k)=>`<button type="button" data-k="${k}">${esc(r.k==='living3'?'Living (door view)':r.k==='living'?'Living (dining view)':r.n)}</button>`).join('');
+$('compare').innerHTML=STYLES.map(s=>`<button type="button" data-k="${s.k}" aria-pressed="false"><img alt="" loading="lazy"><span>${esc(s.n)}</span></button>`).join('');
+
+function show(){
+  const r=ROOMS[ri],S=STYLES.find(s=>s.k===st);
+  const img=$('shot');img.classList.add('fade');
+  const src=`renders/${st}/${r.k}.jpg`;
+  const pre=new Image();pre.onload=()=>{img.src=src;img.classList.remove('fade')};pre.onerror=()=>img.classList.remove('fade');pre.src=src;
+  img.alt=`${r.n}, ${S.n} style render`;
+  $('rn').textContent=r.n;$('rs').textContent=r.s;
+  $('items').innerHTML=(ITEMS[st][r.k]||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  for(const b of $('styles').children)b.setAttribute('aria-pressed',b.dataset.k===st);
+  [...$('rooms').children].forEach((b,k)=>b.setAttribute('aria-current',k===ri));
+  for(const b of $('compare').children){b.setAttribute('aria-pressed',b.dataset.k===st);const im=b.querySelector('img');im.src=`renders/${b.dataset.k}/${r.k}.jpg`;im.alt=`${r.n} in ${STYLES.find(s=>s.k===b.dataset.k).n} style`}
+  $('cmpH').textContent=`${r.n} in each style`;
+  const pk={living:'living',living2:'living',living3:'living',bed2:'bed2',master:'master',kitchen:'kitchen'}[r.k]||'living';
+  $('tourLink').href=`tour.html#${st}/${pk}`;
+  history.replaceState(null,'',`#${st}/${r.k}`);
+  // warm the cache for the neighbours
+  for(const d of [1,-1]){const n=new Image();n.src=`renders/${st}/${ROOMS[(ri+d+ROOMS.length)%ROOMS.length].k}.jpg`}
+}
+$('styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st=b.dataset.k;show()}});
+$('compare').addEventListener('click',e=>{const b=e.target.closest('button');if(b){st=b.dataset.k;show();$('stage').scrollIntoView({behavior:'smooth',block:'start'})}});
+$('rooms').addEventListener('click',e=>{const b=e.target.closest('button');if(b){ri=+b.dataset.k;show()}});
+$('prev').addEventListener('click',()=>{ri=(ri-1+ROOMS.length)%ROOMS.length;show()});
+$('next').addEventListener('click',()=>{ri=(ri+1)%ROOMS.length;show()});
+document.addEventListener('keydown',e=>{if(e.target.closest('input,textarea'))return;if(e.key==='ArrowRight'){ri=(ri+1)%ROOMS.length;show()}if(e.key==='ArrowLeft'){ri=(ri-1+ROOMS.length)%ROOMS.length;show()}});
+let tx=null;$('stage').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('stage').addEventListener('touchend',e=>{if(tx==null)return;const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){ri=(ri+(d<0?1:-1)+ROOMS.length)%ROOMS.length;show()}tx=null});
+show();
 }
 </script>
 </body>

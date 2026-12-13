@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>2BHK flat 3D interior</title>
-<meta name="claude:search" content="360-degree panoramic views of a furnished 2BHK apartment, rendered in Blender. Pick a room and drag to look around the living room, bedrooms and kitchen, like a virtual property tour or interior walkthrough.">
+<meta name="description" content="360-degree Blender panoramas of a 2BHK flat in Indo-traditional, minimal and modern luxury styles.">
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#1b1916;--ink:#f3efe8;--mute:#b4ab9f;--line:#3a352f;--acc:#d6b48a}
@@ -21,7 +21,8 @@ header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding:12px
 h1{font-size:20px;line-height:1.1;margin:0;font-weight:800}
 h1 small{display:block;font-size:13px;font-weight:500;color:var(--mute);margin-top:3px}
 a.lk{font:700 14px Manrope,sans-serif;color:var(--acc);text-decoration:none;min-height:40px;display:inline-flex;align-items:center}
-nav{display:flex;flex-wrap:wrap;gap:6px;margin-inline-start:auto}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+#navs{display:flex;flex-wrap:wrap;gap:8px 16px;margin-inline-start:auto}
 nav button{font:600 14px Manrope,sans-serif;min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:#26231f;color:var(--ink);cursor:pointer}
 nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -34,15 +35,17 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color
 <div id="app">
 <header>
 <h1>Look around your flat<small>360° views rendered in Blender · drag to look, scroll or pinch to zoom</small></h1>
-<a class="lk" href="index.html">← Photo renders</a><a class="lk" href="model.html">3D model</a>
-<nav id="nav"></nav>
+<a class="lk" href="index.html">← Photo renders</a><a class="lk" href="model.html">Layout model</a>
+<div id="navs"><nav id="snav" aria-label="Style"></nav><nav id="nav" aria-label="Room"></nav></div>
 </header>
 <div id="view"><div id="msg">Loading the 360° view…</div><div id="hint">Drag to look around</div></div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
-const rooms=[{k:'living',n:'Living + dining',l:20},{k:'bed2',n:'Bedroom',l:50},{k:'master',n:'Master bedroom',l:-55},{k:'kitchen',n:'Kitchen',l:180}];
+const rooms=[{k:'living',n:'Living + dining',l:300},{k:'bed2',n:'Bedroom',l:105},{k:'master',n:'Master bedroom',l:272},{k:'kitchen',n:'Kitchen',l:180}];
+const styles=[{k:'trad',n:'Indo-traditional'},{k:'minimal',n:'Minimal'},{k:'lux',n:'Modern luxury'}];
+let st='minimal',cur='living',shownRoom=null;
 const view=document.getElementById('view'),msg=document.getElementById('msg'),nav=document.getElementById('nav');
 const renderer=new THREE.WebGLRenderer({antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputEncoding=THREE.sRGBEncoding;
@@ -52,16 +55,21 @@ const geo=new THREE.SphereGeometry(500,96,48);geo.scale(-1,1,1);
 const mat=new THREE.MeshBasicMaterial({color:0x222222});const sphere=new THREE.Mesh(geo,mat);scene.add(sphere);
 let lon=0,lat=0,fov=75,drag=null;
 const loader=new THREE.TextureLoader(),cache={};
+const snav=document.getElementById('snav');
 function load(k){
+  cur=k;const ck=st+'/'+k;history.replaceState(null,'','#'+ck);
   for(const b of nav.children)b.setAttribute('aria-pressed',b.dataset.k===k);
-  const set=t=>{mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;msg.textContent='';lon=rooms.find(r=>r.k===k).l;lat=-6};
-  if(cache[k])return set(cache[k]);
+  for(const b of snav.children)b.setAttribute('aria-pressed',b.dataset.k===st);
+  const set=t=>{mat.map=t;mat.color.set(0xffffff);mat.needsUpdate=true;msg.textContent='';if(shownRoom!==k){lon=rooms.find(r=>r.k===k).l;lat=-6}shownRoom=k};
+  if(cache[ck])return set(cache[ck]);
   msg.textContent='Loading the 360° view…';
-  loader.load('panos/'+k+'.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();cache[k]=t;set(t)},
+  loader.load('panos/'+st+'/'+k+'.jpg',t=>{t.encoding=THREE.sRGBEncoding;t.anisotropy=renderer.capabilities.getMaxAnisotropy();cache[ck]=t;if(ck===st+'/'+cur)set(t)},
     e=>{if(e.total)msg.textContent='Loading… '+Math.round(e.loaded/e.total*100)+'%'},()=>{msg.textContent='This view could not load.'});
 }
 nav.innerHTML=rooms.map(r=>`<button type="button" data-k="${r.k}" aria-pressed="false">${r.n}</button>`).join('');
 nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)load(b.dataset.k)});
+snav.innerHTML=styles.map(s=>`<button type="button" data-k="${s.k}" aria-pressed="false">${s.n}</button>`).join('');
+snav.addEventListener('click',e=>{const b=e.target.closest('button');if(b){st=b.dataset.k;load(cur)}});
 const el=renderer.domElement,pts=new Map();let pinch=0;
 el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag={x:e.clientX,y:e.clientY,lon,lat};document.getElementById('hint').style.display='none'});
 el.addEventListener('pointermove',e=>{
@@ -81,8 +89,10 @@ function loop(){
   tgt.set(Math.sin(p)*Math.cos(t),Math.cos(p),Math.sin(p)*Math.sin(t));camera.lookAt(tgt);
   renderer.render(scene,camera);requestAnimationFrame(loop);
 }
-const start=(location.hash||'').slice(1);
-load(rooms.some(r=>r.k===start)?start:'living');loop();
+const [hs,hr]=(location.hash||'').slice(1).split('/');
+if(styles.some(s=>s.k===hs))st=hs;
+load(rooms.some(r=>r.k===hr)?hr:'living');loop();
+addEventListener('hashchange',()=>{const [a,b]=location.hash.slice(1).split('/');if(styles.some(s=>s.k===a))st=a;if(rooms.some(r=>r.k===b)&&(b!==cur||a!==st))load(b);else load(cur)});
 }
 </script>
 </body>
